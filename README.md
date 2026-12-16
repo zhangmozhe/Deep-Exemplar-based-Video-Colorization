@@ -38,6 +38,28 @@ Then, download the pretrained models from [this link](https://github.com/zhangmo
 - `video_moredata_l1` under the `checkpoints` folder
 - `vgg19_conv.pth` and `vgg19_gray.pth` under the `data` folder
 
+### Verified community setup
+
+A few users hit installation problems with newer PyTorch versions (see issues #26 and #35 — e.g. `module 'torch._C' has no attribute '_cuda_setDevice'`). @ia-stepanov verified a working setup in issue #30 and shared it so other users don't have to rediscover it:
+
+```bash
+conda create -n ColorVid python=3.6
+conda activate ColorVid
+
+pip install torch===1.6.0 torchvision===0.7.0 -f https://download.pytorch.org/whl/torch_stable.html
+
+In «requirements.txt» replace: opencv_contrib_python>=4.1.0.25
+To: opencv_contrib_python==4.1.0.25
+
+pip install -r requirements.txt
+
+python test.py --clip_path ./sample_videos/clips/v32 \
+               --ref_path ./sample_videos/ref/v32 \
+               --output_path ./sample_videos/output
+
+conda deactivate
+```
+
 ## Data Preparation
 
 In order to colorize your own video, it requires to extract the video frames, and provide a reference image as an example.
@@ -50,7 +72,7 @@ If you want to _automatically_ retrieve color images, you can try the retrieval 
 ## Test
 
 ```bash
-python test.py --image-size [image-size] \
+python test.py --image_size [image_size] \
                --clip_path [path-to-video-frames] \
                --ref_path [path-to-reference] \
                --output_path [path-to-output]
